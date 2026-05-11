@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería de Imágenes — Lab S3</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1>Galería de Imágenes</h1>
+      <span class="subtitle">Amazon S3 · Laboratorio 9</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── Panel de carga ───────────────────────────────────────────────── -->
+    <section class="upload-section">
+      <h2>Subir imagen</h2>
+
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">☁</div>
+        <p>Arrastra una imagen aquí o</p>
+        <label class="btn-select" for="fileInput">Seleccionar archivo</label>
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden />
+        <p class="hint">Formatos: JPG, PNG, WebP · Máximo 5 MB</p>
+      </div>
+
+      <div id="fileInfo" class="file-info hidden">
+        <span id="fileName"></span>
+        <span id="fileSize"></span>
+      </div>
+
+      <button id="uploadBtn" class="btn-primary" disabled>Subir a S3</button>
+
+      <div id="statusBar" class="status-bar hidden">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span id="statusMsg"></span>
+      </div>
+    </section>
+
+    <!-- ── Galería ───────────────────────────────────────────────────────── -->
+    <section class="gallery-section">
+      <div class="gallery-header">
+        <h2>Imágenes en S3</h2>
+        <button id="refreshBtn" class="btn-secondary" title="Actualizar galería">↻ Actualizar</button>
+      </div>
+
+      <div id="gallery" class="gallery-grid">
+        <p class="loading-msg">Cargando imágenes...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
