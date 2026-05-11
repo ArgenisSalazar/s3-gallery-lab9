@@ -31,7 +31,10 @@ const MAX_SIZE_MB   = 5;
 const MAX_SIZE_B    = MAX_SIZE_MB * 1024 * 1024;
 
 // Cliente S3 — Las credenciales se leen automáticamente de las variables de entorno
-const s3 = new S3Client({ region: REGION });
+const s3 = new S3Client({
+  region: REGION,
+  requestChecksumCalculation: 'WHEN_REQUIRED',  // Evita checksum automático en presigned URLs
+});
 
 // ── Middlewares ───────────────────────────────────────────────────────────────
 app.use(cors({
@@ -75,10 +78,12 @@ app.post('/api/upload-url', async (req, res) => {
     const uniqueKey    = `originales/${Date.now()}-${crypto.randomBytes(6).toString('hex')}-${safeFilename}`;
 
     const command = new PutObjectCommand({
-      Bucket:               BUCKET,
-      Key:                  uniqueKey,
-      ContentType:          contentType,
-      ServerSideEncryption: 'AES256',       // Cifrado SSE-S3 forzado
+      Bucket:      BUCKET,
+      Key:         uniqueKey,
+      ContentType: contentType,
+      // ServerSideEncryption se omite aquí porque el bucket ya tiene SSE-S3
+      // por defecto y agregarlo en el comando firma headers extra que el
+      // navegador no puede enviar, causando 403 en el PUT directo a S3.
     });
 
     // URL válida por 5 minutos (300 segundos)
